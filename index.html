@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Voando com Anúncios</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15110a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15110a;--ink:#fff;--soft:#d6cfc0;--gold:#d3ab58}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.page{position:relative;isolation:isolate;overflow:hidden;min-height:100%;display:flex;flex-direction:column;gap:40px;padding:28px max(6vw,20px) 36px}
+.plane{position:absolute;z-index:-1;right:-9vw;top:50%;width:min(56vw,820px);transform:translateY(-50%)}
+.brand{font-weight:700;font-size:20px;line-height:1.1;margin:0}
+.brand span{color:var(--gold)}
+main{margin-block:auto;max-width:530px}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:var(--soft)}
+ul{margin:0 0 28px;padding-left:1.2em}
+li::marker{color:var(--gold)}
+.go{display:inline-flex;align-items:center;min-height:54px;padding:12px 30px;border-radius:10px;background:var(--gold);color:#1a1408;font-weight:700;font-size:18px;text-decoration:none}
+.go:hover{background:#e6c277}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:20px 0 0}
+.addr b{font-weight:500;user-select:all}
+button{min-height:44px;padding:0;border:0;background:none;color:var(--gold);font:inherit;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+@media(max-width:760px){
+ .page{gap:0;padding-top:24px}
+ .plane{top:44px;right:-40px;width:210px;transform:none}
+ main{margin-block:200px auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<svg class="plane" viewBox="0 0 600 600" aria-hidden="true">
+<defs><linearGradient id="g" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3bf73"/><stop offset="1" stop-color="#8d6828"/></linearGradient></defs>
+<path fill="url(#g)" d="M570 30C390 34 190 74 72 262c64-16 122-14 170 6L570 30Z"/>
+<path fill="#a47c36" d="M570 30C566 210 526 410 338 528c16-64 14-122-6-170L570 30Z"/>
+<path fill="#6f5120" d="M570 30 242 268c42 18 72 48 90 90L570 30Z"/>
+<path fill="#8d6828" d="M196 330c-62 4-108 34-138 92 34-10 64-10 90 0l48-92ZM270 404c-4 62-34 108-92 138 10-34 10-64 0-90l92-48Z"/>
+</svg>
+<p class="brand"><span>Voando</span> com Anúncios</p>
+<main>
+<h1>O Voando mudou de plataforma</h1>
+<p class="lead">Já é aluno? Fale com a gente <span style="white-space:nowrap">por e-mail.</span></p>
+<p>Na mensagem, informe:</p>
+<ul><li>seu nome completo</li><li>o e-mail que você usou na compra</li></ul>
+<a class="go" href="mailto:voandocomanuncios@gmail.com?subject=J%C3%A1%20sou%20aluno%20do%20Voando&amp;body=Ol%C3%A1!%20J%C3%A1%20sou%20aluno%20do%20Voando%20com%20An%C3%BAncios.%0D%0A%0D%0AMeu%20nome%20completo%3A%20%0D%0AE-mail%20que%20usei%20na%20compra%3A%20">Enviar e-mail</a>
+<p class="addr"><b id="mail">voandocomanuncios@gmail.com</b><button id="copy" type="button" aria-live="polite">Copiar e-mail</button></p>
+</main>
+</div>
+<script>
+{
+const b=document.getElementById('copy'),m=document.getElementById('mail');
+b.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(m.textContent);b.textContent='Copiado'}
+  catch{getSelection().selectAllChildren(m);b.textContent='Selecionado, agora copie'}
+  setTimeout(()=>b.textContent='Copiar e-mail',2500);
+});
+}
+</script>
+</body>
+</html>
